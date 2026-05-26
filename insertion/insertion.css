@@ -1,0 +1,35 @@
+.array-insert-box {
+    width: 60px;
+    height: 60px;
+    background-color: #D3D3D3;
+    color: black;
+    font-weight: bold;
+    font-size: 20px;
+    text-align: center;
+    line-height: 60px;
+    margin: 5px;
+    border-radius: 10px;
+    transition: transform 0.5s, background-color 0.3s;
+    position: absolute;
+}
+
+.pivot {
+    background-color: #ffdd00 !important;
+}
+
+.active {
+    background-color: #03ffff !important;
+}
+
+.sorted {
+    background-color: #15ff00 !important;
+}
+
+.highlight-line {
+    background-color: rgb(8, 0, 255);
+}
+
+.dashed-outline {
+    border: 3px dashed #ff0062;
+    box-sizing: border-box;
+}

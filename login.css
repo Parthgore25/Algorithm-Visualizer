@@ -1,0 +1,124 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Poppins', sans-serif;
+  }
+
+  body {
+    height: 100vh;
+    background: linear-gradient(to right, #0f0c29, #302b63, #24243e);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+  }
+
+  .container {
+    display: flex;
+    width: 900px;
+    height: 500px;
+    background: #1e1e2f;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 0 20px rgba(0,0,0,0.6);
+  }
+
+  .left {
+width: 50%;
+background: url('logo1.jpg') no-repeat center center;
+background-size: cover;
+display: flex;
+flex-direction: column;
+justify-content: center;
+align-items: center;
+color: #fff;
+padding: 30px;
+}
+
+  .left h1 {
+    font-size: 36px;
+    margin-bottom: 20px;
+    color: #fff;
+  }
+
+  .left p {
+    font-size: 16px;
+    line-height: 1.6;
+    color: #ccc;
+  }
+
+  .right {
+    width: 50%;
+    padding: 50px 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background: #1e1e2f;
+  }
+
+  .right h2 {
+    text-align: center;
+    color: #fff;
+    margin-bottom: 30px;
+  }
+
+  .input-group {
+    position: relative;
+    margin-bottom: 20px;
+  }
+
+  .input-group input {
+    width: 100%;
+    padding: 12px 40px 12px 40px;
+    border: none;
+    border-radius: 30px;
+    background: #2e2e3e;
+    font-size: 16px;
+    color: #eee;
+  }
+
+  .input-group i {
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #aaa;
+  }
+
+  .options {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20px;
+    font-size: 14px;
+    color: #aaa;
+  }
+
+  .options a {
+    text-decoration: none;
+    color: #9f7aea;
+  }
+
+  .btn {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 30px;
+    background: linear-gradient(to right, #6a11cb, #2575fc);
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background 0.3s;
+  }
+
+  .btn:hover {
+    background: linear-gradient(to right, #2575fc, #6a11cb);
+  }
+
+  input::placeholder {
+    color: #aaa;
+  }
+
+  label input {
+    accent-color: #6a11cb;
+  }

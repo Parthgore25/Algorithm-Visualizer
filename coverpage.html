@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DSA Home Index Page</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="animation.css">
+    
+</head>
+<body>
+
+	<div class="indexoverlay" id="indexoverlay"></div>
+	<div class="updatesoverlay" id="updatesoverlay"></div>
+
+    <div class="updates" id="updates">
+
+        <div class="box1" id="updatesbox1" style="padding: 15px; margin: auto;"><button onclick="updatesbox()" class="runbtn" id="updatebtn" style="margin: 10px; width:90%; border-radius: 20px; font-size: 25px; font-family: TimesNewRoman;"> Updates </button></div>
+            
+            <div class="box1" id="updatelist" style="display: none;">
+                <ol> 1) All Algorithm Pages Segregated </ol>  
+                <ol> 2) Animation/Transitions For Fade-In-Out Implemented (Works Smoothly) </ol>
+                <ol> 3) More Animations/Transitions Will Be Applied In The Next Update </ol>
+                <ol> 4) New JS File Created, Updated And Linked </ol> 
+                <ol> 5) New CSS File Created, Updated And Linked </ol> 
+            </div> 
+
+
+            <button onclick="closeupdates()" class="clsbtn" id="closeupdatebtn"> Close </button>
+                        
+    </div>
+    
+		<button class="backbtn" id="backbtn" data-link="coverpage.html" data-target="dsat"> Refresh </button>
+
+    <div class="container" id="container">
+        <div class="box1" id="box1"><h2>SORTING ALGORITHMS</h2></div>
+
+        <button class="btn" id="msbtn" data-link="mergesort.html" data-target="mst">🔄 Merge Sort</button>
+
+        <button class="btn" id="qsbtn" data-link="quicksort.html" data-target="qst">⚡ Quick Sort </button>
+
+        <button class="btn" id="dabtn" data-link="insertionsort.html" data-target="dat">🚀 Insertion Sort </button>
+
+        <button class="btn" id="pabtn" data-link="selectionsort.html" data-target="pat">🌉 Selection Sort </button>
+
+</div>
+
+<!––Ye Aage kaam aata hai––>
+    <div class="inputbox" id="inputbox">
+        <div id="input-section" style="display: none; margin: 20px; text-align: center;">
+            <h2 id="algorithm-name" style="color: #F7E1D7;"></h2>
+
+            <label style="color: #F7E1D7; font-size: 20px;"> Enter values:  </label>
+        
+            <input type="text" id="user-input" placeholder="e.g., 5, 3, 8, 1" style="padding: 12px; border-radius: 10px; border: none; background-color: #501537; color: #F7E1D7; font-size: 16px; text-align: center;">
+        
+            <button class="runbtn" onclick="runVisualization()">Run</button>
+        </div>
+    </div>
+
+<!––This is a comment: Niche ke div (vbox aka visualization box) ka text content hatakar udhar visualization daalenge (upar wala 'function' trigger karke). JSON ka dekhte hai next update mei––>
+
+    <div class = "vbox" id="visualization">
+        <h1>Visualization Box</h1>
+        <h2> Idhar daalte hai after animation updates are done. </h2>
+    </div>
+
+
+<script src="script.js"></script>
+  
+</body>
+</html>

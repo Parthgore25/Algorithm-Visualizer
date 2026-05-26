@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Register | VizAlgo</title>
+  <link rel="stylesheet" href="registration.css">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+  <div class="container">
+    <div class="left">
+      <h1>Create your account</h1>
+      <p>Join us to experience the best. Register now and become a part of the community.</p>
+    </div>
+    <div class="right">
+      <h2>Register</h2>
+      <form onsubmit="registerUser(event)">
+        <div class="input-group">
+          <i class="fas fa-user"></i>
+          <input type="text" id="fullname" placeholder="Full Name" required>
+        </div>
+        <div class="input-group">
+          <i class="fas fa-envelope"></i>
+          <input type="email" id="email" placeholder="Email" required>
+        </div>
+        <div class="input-group">
+          <i class="fas fa-lock"></i>
+          <input type="password" id="password" placeholder="Password" required>
+        </div>
+        <div class="input-group">
+          <i class="fas fa-lock"></i>
+          <input type="password" id="confirmPassword" placeholder="Confirm Password" required>
+        </div>
+        <button class="btn" type="submit">Register</button>
+        <div class="footer-text">
+          Already have an account? <a href="login.html">Login here</a>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    function registerUser(e) {
+      e.preventDefault();
+      const email = document.getElementById('email').value;
+      const pass = document.getElementById('password').value;
+      const confirm = document.getElementById('confirmPassword').value;
+
+      if (pass !== confirm) {
+        alert("Passwords do not match!");
+        return;
+      }
+
+      localStorage.setItem('user_email', email);
+      localStorage.setItem('user_password', pass);
+      alert('Registration successful! Redirecting to login.');
+      window.location.href = 'login.html';
+    }
+  </script>
+</body>
+</html>

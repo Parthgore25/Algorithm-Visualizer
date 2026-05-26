@@ -1,0 +1,30 @@
+.array-box {
+    background-color: #D3D3D3 ; /* Force blue background */
+}
+
+.array-box.current {
+    background-color: #ffee00 !important; /* Force purple */
+}
+
+.array-box.min {
+    background-color: #ff006f !important; /* Force orange */
+}
+
+.array-box.swapped {
+    background-color: #6a00ff !important; /* Force green */
+}
+
+.array-box.sorted {
+    background-color: #15ff00 !important; /* Force bright green */
+}
+.dashed-outline {
+    border: 5px dashed #ff00e6;
+    box-sizing: border-box;
+}
+
+.highlight-line {
+    background-color: rgb(0, 13, 255);
+    font-weight: bold;
+    transition: background-color 0.3s ease;
+}
+

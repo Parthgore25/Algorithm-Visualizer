@@ -1,0 +1,39 @@
+.array-box.pivot {
+    background-color: rgb(0, 0, 255) !important;
+}
+
+.array-box.active {
+    background-color: rgb(255, 225, 0) !important;
+
+}
+
+.array-box.sorted {
+    background-color: #15ff00  !important; 
+}
+
+
+.swapping {
+    animation: slide 1s ease-in-out;
+}
+
+
+
+.merge-box {
+    padding: 10px 16px;
+    background-color: #eee;
+    border: 2px solid #444;
+    border-radius: 8px;
+    font-size: 18px;
+    font-weight: bold;
+    color: #000;
+    min-width: 40px;
+    text-align: center;
+    transition: transform 0.3s ease;
+}
+.dashed-outline {
+    border: 3px dashed #ff0062;
+    box-sizing: border-box;
+}
+.highlight-line {
+    background-color: rgb(8, 0, 255);
+}

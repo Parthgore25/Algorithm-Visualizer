@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Login | VizAlgo</title>
+  <link rel="stylesheet" href="login.css">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+
+  <div class="container">
+    <div class="left"></div>
+    <div class="right">
+      <h2>User Login</h2>
+      <form onsubmit="loginUser(event)">
+        <div class="input-group">
+          <i class="fas fa-user"></i>
+          <input type="email" id="loginEmail" placeholder="Email" required>
+        </div>
+        <div class="input-group">
+          <i class="fas fa-lock"></i>
+          <input type="password" id="loginPassword" placeholder="Password" required>
+        </div>
+        <div class="options">
+          <label><input type="checkbox"> Remember</label>
+          <a href="#">Forgot password?</a>
+        </div>
+        <button class="btn" type="submit">Login</button>
+      </form>
+
+      <div class="footer-text">
+        Don't have an account? <a href="registration.html" style="color:#a200ff">Register here</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function loginUser(e) {
+      e.preventDefault();
+      
+      const email = document.getElementById('loginEmail').value;
+      const password = document.getElementById('loginPassword').value;
+
+      const storedEmail = localStorage.getItem('user_email');
+      const storedPassword = localStorage.getItem('user_password');
+
+      // Check if the entered credentials match the ones stored in localStorage
+      if (email === storedEmail && password === storedPassword) {
+        alert("Login successful!");
+        window.location.href = "coverpage.html";  // Redirect to index.html after successful login
+      } else {
+        alert("Invalid credentials! Please check your email and password.");
+      }
+    }
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Selection Sort </title>
+    <link rel="stylesheet" href="selection/selection.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="animation.css">
+    <script type="module" src="https://pyscript.net/releases/2025.2.4/core.js"></script>
+</head>
+<body>
+
+    <!-- Overlay to prevent interaction during animation -->
+    <div class="indexoverlay" id="indexoverlay"></div>
+    <div class="updatesoverlay" id="updatesoverlay"></div>
+
+    <!-- Updates Section -->
+    <div class="updates" id="updates">
+        <div class="box1" id="updatesbox1" style="padding: 15px; margin: auto;">
+            <button onclick="updatesbox()" class="runbtn" id="updatebtn">Updates</button>
+        </div>
+        <div class="box1" id="updatelist" style="display: none;">
+            <ol> 1) Quick Sort visualization improved </ol>  
+            <ol> 2) Button Transition Glitch Fixed </ol>
+            <ol> 3) Code Cleaned and Updated CSS </ol>
+            <ol> 4) Added arrows for shifting numbers </ol> 
+            <ol> 5) Improved Quick Sort visualization </ol> 
+        </div> 
+        <button onclick="closeupdates()" class="clsbtn" id="closeupdatebtn">Close</button>
+    </div>
+
+    <!-- Back Button -->
+    <button class="backbtn" id="backbtn" data-link="coverpage.html">Back to Home</button>
+
+    <!-- Top Header -->
+    <div id="top-header" class="box1" style="position: fixed; top: 20px; left: 20px; height: 60px; width: 96.5%;">
+        <h2 style="font-size: 28px; margin: 15px;">Selection Sort</h2>
+    </div>
+
+    <div class="split-container">
+
+        <!-- Left Box (Algorithm Section) -->
+        <div class="split-box left-box">
+            <div class="algorithmbox" id="algorithmbox">Algorithm</div>
+            <div id="pseudocode" style="padding: 10px;">
+                <span>function selectionSort(arr):</span>
+                <span> for i = 0 to length(arr) - 2:</span>
+                <span>  minIndex = i</span>
+                <span>  for j = i + 1 to length(arr) - 1:</span>
+                <span>   if arr[j] < arr[minIndex]:</span>
+                <span>    minIndex = j</span>
+                <span>  swap arr[i] with arr[minIndex]</span>
+            </div>
+        </div>
+
+        <!-- Right Box (Visualization Section) -->
+        <div class="split-box right-box">
+            <div class="visualizationbox" id="visualizationbox">
+                <h1>Visualization</h1>
+
+                <!-- Input Section -->
+                <div id="input-section" style="margin: 20px; text-align: center;">
+                    <label style="color: #ffffff; font-size: 20px;"> Enter values: </label>
+                    <input type="text" id="user-input" placeholder="e.g., 5 3 8 1">
+
+                    <!-- Speed Control -->
+                    <label for="speed-control" style="color: #ffffff; font-size: 16px;"> Speed: </label>
+                    <select id="speed-control"
+                        style="padding: 8px; border-radius: 5px; background-color: #2c2c2c; color: #ffffff; border: none; font-size: 14px;">
+                        <option value="fast">Fast</option>
+                        <option value="normal" selected>Normal</option>
+                        <option value="slow">Slow</option>
+                    </select>
+
+                    <br><br>
+
+                    <!-- Buttons -->
+                    <button class="runbtn" onclick="run_selection_sort(false)">Run</button>
+                    <button class="runbtn" onclick="run_selection_sort(true)">Step-by-Step Mode</button>
+                    <button class="runbtn" onclick="runNextSelectionStep()">Next Step</button>
+                </div>
+
+                <!-- Sorting Container -->
+                <div id="array-container-wrapper">
+                    <div id="array-container"></div>
+                    <div id="sorted-output" style="color: #ffffff;"></div>
+                </div>
+                <div id="arrow-container"></div>
+            </div>
+        </div>
+    </div>
+    <script src="selection/selection.js"></script>
+    <py-script src="selection/selection.py"></py-script>
+    <script src="script.js"></script>
+
+</body>
+</html>

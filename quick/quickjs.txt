@@ -1,0 +1,191 @@
+let animationSpeed = 500;
+let steps = [];
+let currentStep = 0;
+let arrSnapshot = [];
+let sortingInProgress = false;
+
+const container = document.getElementById('array-container');
+const pseudocodeLines = document.querySelectorAll('#pseudocode span');
+
+document.getElementById('speed-control').addEventListener('change', function () {
+    const speed = this.value;
+    if (speed === 'fast') animationSpeed = 200;
+    else if (speed === 'normal') animationSpeed = 500;
+    else if (speed === 'slow') animationSpeed = 1000;
+});
+
+function sleep(ms) {
+    return new Promise(resolve => setTimeout(resolve, ms));
+}
+
+function createBoxes(arr) {
+    container.innerHTML = '';
+    arr.forEach((num, i) => {
+        const box = document.createElement('div');
+        box.className = 'array-box';
+        box.innerText = num;
+        box.dataset.index = i;
+        box.style.transform = translateX(${i * 70}px);
+        container.appendChild(box);
+    });
+
+    const containerWidth = arr.length * 70;
+    container.style.width = ${containerWidth}px;
+}
+
+function highlightBox(index, role) {
+    const box = container.querySelector([data-index="${index}"]);
+    if (!box) return;
+
+    box.classList.remove('pivot', 'active', 'sorted');
+    if (role) {
+        box.classList.add(role);
+    }
+}
+
+function swapBoxesVisual(i, j) {
+    return new Promise(resolve => {
+        const box1 = container.querySelector([data-index="${i}"]);
+        const box2 = container.querySelector([data-index="${j}"]);
+
+        if (!box1 || !box2) return resolve();
+
+        const tempTransform = box1.style.transform;
+        box1.style.transform = box2.style.transform;
+        box2.style.transform = tempTransform;
+
+        box1.dataset.index = j;
+        box2.dataset.index = i;
+
+        setTimeout(resolve, animationSpeed);
+    });
+}
+
+function highlightCodeLine(lineNumber) {
+    pseudocodeLines.forEach((line, index) => {
+        if (index === lineNumber) {
+            line.classList.add('highlight-line');
+        } else {
+            line.classList.remove('highlight-line');
+        }
+    });
+}
+
+function recordStep(action, data) {
+    steps.push({ action, data });
+}
+
+function generateSteps(arr, left, right) {
+    if (left >= right) return;
+
+    let pivotIndex = right;
+    let pivotValue = arr[pivotIndex];
+    recordStep("highlightCode", 2);
+    recordStep("highlightPivot", pivotIndex);
+
+    let i = left;
+
+    for (let j = left; j < right; j++) {
+        recordStep("highlightCode", 8);
+        recordStep("highlightActive", j);
+
+        if (arr[j] < pivotValue) {
+            recordStep("highlightCode", 9);
+            recordStep("swap", { i, j });
+            [arr[i], arr[j]] = [arr[j], arr[i]];
+            i++;
+        }
+
+        recordStep("unhighlight", j);
+    }
+
+    recordStep("highlightCode", 12);
+    recordStep("swap", { i, j: pivotIndex });
+    [arr[i], arr[pivotIndex]] = [arr[pivotIndex], arr[i]];
+    recordStep("markSorted", i);
+
+    generateSteps(arr, left, i - 1);
+    recordStep("highlightCode", 4);
+    generateSteps(arr, i + 1, right);
+    recordStep("highlightCode", 5);
+}
+
+function run_quick_sort() {
+    const input = document.getElementById('user-input').value.trim();
+    if (!input) return;
+
+    const arr = input.split(/\s+/).map(Number);
+    createBoxes(arr);
+
+    steps = [];
+    currentStep = 0;
+    sortingInProgress = true;
+
+    arrSnapshot = [...arr];
+    generateSteps(arrSnapshot, 0, arrSnapshot.length - 1);
+}
+
+async function executeStep(step) {
+    if (!step) return;
+
+    const { action, data } = step;
+
+    switch (action) {
+        case "highlightCode":
+            highlightCodeLine(data);
+            break;
+        case "highlightPivot":
+            highlightBox(data, "pivot");
+            break;
+        case "highlightActive":
+            highlightBox(data, "active");
+            break;
+        case "unhighlight":
+            highlightBox(data, null);
+            break;
+        case "swap":
+            [arrSnapshot[data.i], arrSnapshot[data.j]] = [arrSnapshot[data.j], arrSnapshot[data.i]];
+            await swapBoxesVisual(data.i, data.j);
+            break;
+        case "markSorted":
+            highlightBox(data, "sorted");
+            break;
+    }
+}
+
+function next_step_sort() {
+    if (!sortingInProgress) return;
+
+    if (currentStep < steps.length) {
+        executeStep(steps[currentStep]);
+        currentStep++;
+    } else {
+        highlightAllSorted();
+        showSortedOutput(arrSnapshot);
+        highlightCodeLine(-1);
+        sortingInProgress = false;
+    }
+}
+
+function showSortedOutput(arr) {
+    let output = document.getElementById('sorted-output');
+    if (!output) {
+        output = document.createElement('div');
+        output.id = 'sorted-output';
+        output.style.color = '#F7E1D7';
+        output.style.fontSize = '30px';
+        output.style.textAlign = 'center';
+        output.style.marginTop = '40px';
+        output.style.width = '100%';
+        output.style.display = 'block';
+        container.parentElement.appendChild(output);
+    }
+    output.innerText = Sorted Array: ${arr.join(' ')};
+}
+
+function highlightAllSorted(color = '#15ff00') {
+    const boxes = container.querySelectorAll('.array-box');
+    boxes.forEach(box => {
+        box.style.backgroundColor = color;
+    });
+}
